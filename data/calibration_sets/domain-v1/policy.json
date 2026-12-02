@@ -1,0 +1,135 @@
+{
+  "status": "frozen_input_policy",
+  "purpose": "Controlled comparison of calibration source domains; not an empirically proven optimal budget",
+  "source_candidate_version": "20261101-v1",
+  "model": "Qwen/Qwen2.5-7B",
+  "model_variant": "Base",
+  "tokenizer_revision": "d149729398750b98c0af14eb82c78cfe92750796",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "serialization": "Question:\n{question}\n\nAnswer:\n{answer}",
+  "add_special_tokens": false,
+  "append_eos": false,
+  "chat_template": false,
+  "truncation": false,
+  "padding": false,
+  "packing": false,
+  "calibration_batch_size": 1,
+  "input_length_min": 128,
+  "input_length_max": 1024,
+  "budget_scope": "per domain per calibration seed",
+  "calibration_seeds": [
+    42,
+    43,
+    44
+  ],
+  "tiers": [
+    {
+      "name": "pilot",
+      "tokens": 9000,
+      "complete_examples": 20
+    },
+    {
+      "name": "main_starting_point",
+      "tokens": 18000,
+      "complete_examples": 40
+    },
+    {
+      "name": "conditional_expansion",
+      "tokens": 36000,
+      "complete_examples": 80
+    }
+  ],
+  "bins_per_9000_token_block": [
+    {
+      "min": 128,
+      "max": 255,
+      "examples": 1
+    },
+    {
+      "min": 256,
+      "max": 383,
+      "examples": 7
+    },
+    {
+      "min": 384,
+      "max": 511,
+      "examples": 7
+    },
+    {
+      "min": 512,
+      "max": 767,
+      "examples": 4
+    },
+    {
+      "min": 768,
+      "max": 1024,
+      "examples": 1
+    }
+  ],
+  "nested_budget_sets_within_seed": true,
+  "match_individual_length_vectors_across_domains": true,
+  "default_token_error_tolerance": 0,
+  "optional_relaxed_policy": {
+    "enabled": false,
+    "per_domain_relative_error_ceiling": 0.0025,
+    "must_be_predeclared_and_reported_as_different_protocol": true,
+    "not_an_accuracy_error_guarantee": true
+  },
+  "question_deduplication_within_selected_set": "NFKC + casefold + whitespace collapse; SHA256",
+  "dev_split": "SHA256(budget-dev-v1: + normalized_question_sha256), first 8 bytes big-endian integer mod 10 < 2",
+  "dev_split_scope": "Approximate 20% at exact normalized question group level; no semantic deduplication guarantee",
+  "fixed_dev_set": "One fixed 9000-token/20-example set per domain; split before selection",
+  "math_profile_and_feasibility_pool": {
+    "rows": 50000,
+    "sampling": "uniform without replacement",
+    "seed": 20261102
+  },
+  "first_sparsity_for_gpu_pilot": 0.5,
+  "wina_last_fraction": 0.25,
+  "wina_allocation_objective": "Preserve existing sequence-axis L2 on final quarter, summed across examples",
+  "required_before_execution": [
+    "Review content and category/language coverage; finalize manifest and duplicate checks",
+    "Add manifest-based calibration input loader with fixed tokenization",
+    "Remove hardcoded first-20 activation storage limit",
+    "Set matching sample size for collection and allocation",
+    "Assert actual N, all input lengths, total input tokens, and tail tokens per layer",
+    "Use separate output directories and record exact input/code/model identities",
+    "Measure resource usage in GPU pilot"
+  ],
+  "accuracy_optimum_validated": false,
+  "gpu_execution_performed": false,
+  "runtime_modified": false,
+  "final_calibration_inputs_created": true,
+  "version": "domain-v1",
+  "dev_seed": 20261101,
+  "selection_algorithm": "Existing bounded exact-length block matcher; first feasible result with fixed seeds; no benchmark scores used",
+  "selection_exclusions": [
+    "exact_eval_reference_match",
+    "exact_gsm8k_train_pool_match",
+    "exact_mmlu_dev_reference_match"
+  ],
+  "additional_source_file_filtering": false,
+  "selection_reference_phrase_filter": "Exclude fixed 13-word reference anchor matches, Code Python-syntax/unclosed-fence flags, Math missing-solution sentinels, and explicit reviewed records",
+  "reviewed_record_exclusions": {
+    "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:41436": "Confirmed Python 3 syntax error: from ..async import uses reserved keyword async as module component"
+  },
+  "code_structure_excluded_flags": [
+    "python_fence_syntax_review",
+    "unclosed_code_fence_review"
+  ],
+  "math_missing_solution_sentinels": [
+    "n/a",
+    "nan",
+    "none",
+    "not found",
+    "notfound",
+    "null"
+  ],
+  "token_ids_hash_encoding": "SHA256 of UTF-8 JSON integer array with separators comma and colon, no spaces",
+  "quality_scope": "Structural/token/lineage checks; retained audit flags, no guarantee of semantic correctness",
+  "reference_scope": "Pinned local reference exact question and HE canonical-answer checks; 13-word anchors are review flags only",
+  "reference_limitations": [
+    "No complete semantic decontamination",
+    "MMLU reference not verified identical to original Runpod snapshot"
+  ]
+}

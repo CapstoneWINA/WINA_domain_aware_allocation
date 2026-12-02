@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "deterministically_replayed_files": 30,
+  "source": "reproduction/calibration_audit/test_calibration_inputs.py",
+  "integrity_tests_total": 6,
+  "rejected_corruption_cases": 5
+}

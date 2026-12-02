@@ -1,0 +1,9 @@
+{
+  "upstream_commit": "f31fcc3b27663b2bca066fde7ac1a7e85380d50d",
+  "profile": "official-qwen-settings-with-explicit-compatibility-patch",
+  "patch_sha256": "ec7c1253a237a2bae7f50b3eab3bcf3a699f481894e3ffdb30c7c480c7735dba",
+  "runtime_attention_sha256": "ea35648a30286c2551ccffc11880ef445e515bf231797698a72ee3877dabaf09",
+  "runtime_mlp_sha256": "8c47a533b247f52064942b7d75853b891fbf4ce8c8c2501b949d01c428563ace",
+  "algorithm_changes": [],
+  "full_7b_validation": "not yet performed"
+}

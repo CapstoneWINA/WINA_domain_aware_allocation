@@ -1,0 +1,766 @@
+{
+  "schema_version": 1,
+  "version": "mixed-v1-preview",
+  "status": "preview_inputs_created",
+  "seed": 42,
+  "policy_sha256": "480bab39a37cc7d9ed9e3557d8407ce5fdb53e252909d0ab1c0da665d8cbfff8",
+  "parent_manifest": {
+    "path": "data/calibration_sets/domain-v1/manifest.json",
+    "sha256": "e82e5b731fbb5da3c3f40e8a9b8b0e5e48a6898ba0737f01ff7678ccfde2bf7f"
+  },
+  "parent_policy": {
+    "path": "data/calibration_sets/domain-v1/policy.json",
+    "sha256": "1d5634a3da88d159e2a9adc0309d072e8a2fd56953efb3e99ef6f2a33c693952"
+  },
+  "parent_inputs": {
+    "general": {
+      "path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "sha256": "0094e9c3ce736b80781d7e32fa055fe9838ae8841c33e0453e1455e1b3d348c4"
+    },
+    "math": {
+      "path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "sha256": "de4698f8738fd4646f8433879a722ad55849b5b1a8d39aed718e6584dfd65801"
+    },
+    "code": {
+      "path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "sha256": "0c6fbd847333909b44a088fb24073c0521a62dc9963e1691cdcdb02d40bc8bc7"
+    }
+  },
+  "sources": {
+    "no_robots": {
+      "path": "data/calibration_candidates/20261101-v1/no_robots/train.parquet",
+      "sha256": "63692b85777b6ae98169a11aa04680777a7533fb7a350e19697bf05272090543",
+      "repo": "HuggingFaceH4/no_robots",
+      "revision": "e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b",
+      "rows": 8371
+    },
+    "numina": {
+      "path": "data/calibration_candidates/20261101-v1/numina/train.parquet",
+      "sha256": "33c5d5697f02edc830343330b260c81e7b556aa452c5a1ec3f6d189f96d1eb5d",
+      "repo": "project-numina/NuminaMath-1.5",
+      "revision": "1b05109f9e5c1ad06c0663519502416c30b300f8",
+      "rows": 731393
+    },
+    "magicoder": {
+      "path": "data/calibration_candidates/20261101-v1/magicoder/train.parquet",
+      "sha256": "0a1510eec1ed262f7fb2d3470b5802eadee4248f4e366d7159d9a450074c3723",
+      "repo": "ise-uiuc/Magicoder-OSS-Instruct-75K",
+      "revision": "5f839b1f368a76b161028bb9edff055db34022b2",
+      "rows": 64469
+    }
+  },
+  "dev_inputs": {
+    "general": {
+      "path": "data/calibration_sets/domain-v1/dev/general.jsonl",
+      "sha256": "e9ab3226f9a5d15a7414adaa32562248369d2f09d1392f7e66078587e235aed6"
+    },
+    "math": {
+      "path": "data/calibration_sets/domain-v1/dev/math.jsonl",
+      "sha256": "7e11685c7d64bcdad316cd0f3534c6638473839eb5079748900ec1d3e523b2fe"
+    },
+    "code": {
+      "path": "data/calibration_sets/domain-v1/dev/code.jsonl",
+      "sha256": "dc382544e5157bb2d9856dc4aed0fb7ead98771d94e465a66a2e292247923727"
+    }
+  },
+  "tokenizer": {
+    "path": "cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796/tokenizer.json",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "revision": "d149729398750b98c0af14eb82c78cfe92750796"
+  },
+  "builder": {
+    "path": "reproduction/calibration_audit/build_mixed_preview.py",
+    "sha256": "b2ec1ff9960290df98834995545d11ddefad862938e07dd605acdef682469e4d"
+  },
+  "selection_attempt": 6,
+  "domain_slot_indices_zero_based": {
+    "general": [
+      6,
+      8,
+      11,
+      13,
+      21,
+      22,
+      23,
+      25,
+      29,
+      31,
+      32,
+      33,
+      35,
+      37
+    ],
+    "math": [
+      9,
+      10,
+      12,
+      14,
+      15,
+      18,
+      26,
+      27,
+      28,
+      30,
+      34,
+      36,
+      38
+    ],
+    "code": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      16,
+      17,
+      19,
+      20,
+      24,
+      39
+    ]
+  },
+  "files": {
+    "seed-42/b18000.jsonl": {
+      "sha256": "5b50ac634130ae1e069c261c5c73a4bd66d6f2d5756b559964f120f3751ff088",
+      "bytes": 263858,
+      "examples": 40,
+      "tokens": 18000,
+      "tail_tokens": 4513,
+      "answer_touch_tokens": 11915,
+      "answer_tokens_in_tail": 4406,
+      "lengths": [
+        255,
+        303,
+        379,
+        305,
+        352,
+        288,
+        307,
+        372,
+        436,
+        405,
+        422,
+        480,
+        494,
+        390,
+        493,
+        556,
+        720,
+        521,
+        513,
+        1009,
+        220,
+        340,
+        356,
+        284,
+        263,
+        323,
+        333,
+        320,
+        436,
+        501,
+        441,
+        399,
+        477,
+        388,
+        476,
+        750,
+        567,
+        569,
+        544,
+        1013
+      ],
+      "dimensions": {
+        "seed_lang": {
+          "python": 8,
+          "java": 3,
+          "rust": 2
+        },
+        "solution_language": {
+          "fenced:python": 8,
+          "fenced:java": 3,
+          "fenced:rust": 2
+        },
+        "category": {
+          "Brainstorm": 3,
+          "Generation": 6,
+          "Summarize": 1,
+          "Open QA": 1,
+          "Classify": 1,
+          "Closed QA": 1,
+          "Rewrite": 1
+        },
+        "source": {
+          "cn_k12": 5,
+          "orca_math": 2,
+          "synthetic_math": 6
+        },
+        "question_type": {
+          "MCQ": 3,
+          "math-word-problem": 10
+        },
+        "problem_type": {
+          "Algebra": 9,
+          "Geometry": 3,
+          "Number Theory": 1
+        }
+      },
+      "audit_flags": {}
+    }
+  },
+  "domain_profiles": {
+    "general": {
+      "examples": 14,
+      "tokens": 6000,
+      "tail_tokens": 1504,
+      "answer_touch_tokens": 3957,
+      "answer_tokens_in_tail": 1397,
+      "lengths": [
+        307,
+        436,
+        480,
+        390,
+        340,
+        356,
+        284,
+        323,
+        501,
+        399,
+        477,
+        388,
+        750,
+        569
+      ],
+      "dimensions": {
+        "category": {
+          "Brainstorm": 3,
+          "Generation": 6,
+          "Summarize": 1,
+          "Open QA": 1,
+          "Classify": 1,
+          "Closed QA": 1,
+          "Rewrite": 1
+        }
+      },
+      "audit_flags": {}
+    },
+    "math": {
+      "examples": 13,
+      "tokens": 6000,
+      "tail_tokens": 1505,
+      "answer_touch_tokens": 4852,
+      "answer_tokens_in_tail": 1505,
+      "lengths": [
+        405,
+        422,
+        494,
+        493,
+        556,
+        513,
+        333,
+        320,
+        436,
+        441,
+        476,
+        567,
+        544
+      ],
+      "dimensions": {
+        "source": {
+          "cn_k12": 5,
+          "orca_math": 2,
+          "synthetic_math": 6
+        },
+        "question_type": {
+          "MCQ": 3,
+          "math-word-problem": 10
+        },
+        "problem_type": {
+          "Algebra": 9,
+          "Geometry": 3,
+          "Number Theory": 1
+        }
+      },
+      "audit_flags": {}
+    },
+    "code": {
+      "examples": 13,
+      "tokens": 6000,
+      "tail_tokens": 1504,
+      "answer_touch_tokens": 3106,
+      "answer_tokens_in_tail": 1504,
+      "lengths": [
+        255,
+        303,
+        379,
+        305,
+        352,
+        288,
+        372,
+        720,
+        521,
+        1009,
+        220,
+        263,
+        1013
+      ],
+      "dimensions": {
+        "seed_lang": {
+          "python": 8,
+          "java": 3,
+          "rust": 2
+        },
+        "solution_language": {
+          "fenced:python": 8,
+          "fenced:java": 3,
+          "fenced:rust": 2
+        }
+      },
+      "audit_flags": {}
+    }
+  },
+  "samples": [
+    {
+      "position": 0,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:63414",
+      "n_tokens": 255,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 0,
+      "question_sha256": "9883821ec8fd01bddca5f4e062ffcea7c91c3652701c40048befb08fb71204d5",
+      "text_sha256": "ec7c96c492ced527015bbf1c0f597241b0d03629a41a396bf94033c436137425",
+      "input_ids_sha256": "308e461c28cd90268e43bf0ea0af0fbc4356b1f4461abea37896a64538f376c4"
+    },
+    {
+      "position": 1,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:44916",
+      "n_tokens": 303,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 1,
+      "question_sha256": "9393537ab407fe55d2020f036f76b197bbaea9840b57859f87295edcd5494af9",
+      "text_sha256": "20e1b9a06540e3f180c00e85d69d93c30c1279b11b74ad2d26978f6beaabc1c6",
+      "input_ids_sha256": "530b2c3fafb18d6d1c564372bd7faed4e401780f07bca048adb1a7520a693797"
+    },
+    {
+      "position": 2,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:43238",
+      "n_tokens": 379,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 2,
+      "question_sha256": "8015322c92cf998f687ab39fc943ee5011c86538678cbcc30dd053784cdc5900",
+      "text_sha256": "1a09a14ee92183eaf5e8265e565941999ae7b6a7cf49c441aae1f1335bc615c7",
+      "input_ids_sha256": "4c94ff589099e68938b837725f37e813a1626cb9419dec2883498c5763541eef"
+    },
+    {
+      "position": 3,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:60090",
+      "n_tokens": 305,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 3,
+      "question_sha256": "4dad7790aa2b182a09f534cd65d0a401c00295921158167694c2e56a1901bbc3",
+      "text_sha256": "9a51a19dbdfb08e6eb46c518baf969171b1249171c6deb1a94c16bae55c8b448",
+      "input_ids_sha256": "2d6668b9e737adef7cbafd1e0f965d6d9b1b0bc052e72bd5bd7d5e1b1166f2b5"
+    },
+    {
+      "position": 4,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:36289",
+      "n_tokens": 352,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 4,
+      "question_sha256": "0f5e16f0a1541d2229441a530b47794a3184d6a933f2a159416a6504744a7a00",
+      "text_sha256": "9eebb6814aa1c5a7003b2d7dc2431ec4642bd04766a19d2c19a1218355abb686",
+      "input_ids_sha256": "489249b2bdcf6a0d87cef4400db818fa280fb7cfd2ca10bb888616933d9de7bd"
+    },
+    {
+      "position": 5,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:58997",
+      "n_tokens": 288,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 5,
+      "question_sha256": "b8730ac2803eac3c62fb0d942d3467308898b19db2a5836f1022ad603cbfdbbf",
+      "text_sha256": "bf68b59e2d0579aed7018db75d007eca1381aba8f44e4d58261b2712c3e93036",
+      "input_ids_sha256": "5793f6e8c5a76a1c3b0f2f362acac8781252069ce1b186df5e9783161b8be3ac"
+    },
+    {
+      "position": 6,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:5607",
+      "n_tokens": 307,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 6,
+      "question_sha256": "10efde983be157a776bb440b46f79b446ef77f5400f91a4d4e8fbda7a1d4388c",
+      "text_sha256": "e4b547f234c7779aa66f71d75c41a1977fbc4dfdc12acc885001019c887fe934",
+      "input_ids_sha256": "526ad533fd1d0fefdbcbd2cdec09c694d4ea0f0dea34793ddf9e9dd95deacdd2"
+    },
+    {
+      "position": 7,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:8653",
+      "n_tokens": 372,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 7,
+      "question_sha256": "6c0ec4e07fc847070bf077b841e638b609343dd6d31daf6f89aa7eef85d17624",
+      "text_sha256": "63eec7dc7669b1e5a5ca52e04050a3f091639ff0b3ee03de37f7e5f5c9e2a46c",
+      "input_ids_sha256": "46fb5b70dab8280bbb59d2966b4cbd9bf886485c09895652da257e927bd7335f"
+    },
+    {
+      "position": 8,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:7846",
+      "n_tokens": 436,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 8,
+      "question_sha256": "dbbb3f0565cd0dd794c73f26eda0f6e734237a458abf6fff7e1eab3a6393c55b",
+      "text_sha256": "577525f9059104699e7740a84493f59836ed19a3fb829a341677522a456fc6e2",
+      "input_ids_sha256": "01dee0f3961b6c3d8b93b43016ac748727371b5d1240528661fe0e98073cf222"
+    },
+    {
+      "position": 9,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:455408",
+      "n_tokens": 405,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 9,
+      "question_sha256": "4ef68fa4dfe6355f1bca1a0e60d2545609ffbbb15f0c1c2cb7eeab2543af49e2",
+      "text_sha256": "dc3e7eefd1cc1e8ec1e5c47ea9a3327c03ce2544613ee2e97596ba49b5dcce3a",
+      "input_ids_sha256": "a1d47080202fbed394cb4e59d4826db6c357d0a83a2543788eb7eb35fe32dc1e"
+    },
+    {
+      "position": 10,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:546112",
+      "n_tokens": 422,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 10,
+      "question_sha256": "11e5eb6b39fd4fd52f9a57bd360a19133aa89ef562577e51430b7f115cd46651",
+      "text_sha256": "12c9e9a36a5ae07d109ce091a8e810428561ae91e5023a7bbd045e6120706dd9",
+      "input_ids_sha256": "9a9d14de5a2550c73c7a1d2522f69d2f06378457be4fd04d26b0f16f0b75d711"
+    },
+    {
+      "position": 11,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:3108",
+      "n_tokens": 480,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 11,
+      "question_sha256": "b1b67772dd25353adebd47635f6cd3e5a2ee6b9977d9327f01125811d9cd167c",
+      "text_sha256": "96a5e272f8fa4d4ea3be3f9391df9ef96d2c8e71197e5541a2d283f5d3d8c9e3",
+      "input_ids_sha256": "f1293bfc0c7c7799c022e8d84406bb3e1750be77feb1968ffc7cae82fd106515"
+    },
+    {
+      "position": 12,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:683864",
+      "n_tokens": 494,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 12,
+      "question_sha256": "ef0800c84a9929a3a46f9b2cd6f1bd3c55db01fe5b3334a63ec830f7397a15a2",
+      "text_sha256": "9739d2cc2412a27f8fcf7844be9767c4d2c16409c8fee038ab896d7c6ce5e610",
+      "input_ids_sha256": "07114b5ecc532e376033db91cc122cf2e75a499eaf6327184f3fe0b4fc0f703f"
+    },
+    {
+      "position": 13,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:8282",
+      "n_tokens": 390,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 13,
+      "question_sha256": "7c067b2332afc0bd3833b74240067a94c6ac4274c1a1616da3a48fbb87202843",
+      "text_sha256": "5cee71c836eacd22826dee2fdcc60515a6723d03363e332dfcbd25d6299ca5a5",
+      "input_ids_sha256": "ba74513042cf315ea6ca26231e1327400f2ed0e0293bf292bc73c1e61c5404ed"
+    },
+    {
+      "position": 14,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:376784",
+      "n_tokens": 493,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 14,
+      "question_sha256": "8c1a663f6fe88f6c622b467cb0cf73832cbe5d3551743d151fc3117f1b855da3",
+      "text_sha256": "79712b4515d1d692a8b88dc1382314281d35bd44354259a198d0a5da5c45b0fa",
+      "input_ids_sha256": "ff4099da627aacbab3a4048fa3769ef0be44fb2797bd500bf114f55af4d5f556"
+    },
+    {
+      "position": 15,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:849778",
+      "n_tokens": 556,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 15,
+      "question_sha256": "5558e24b5a2596020be688cf3cef36a86e36b5e56bc2a5891812e5cd8ce425d5",
+      "text_sha256": "c6bc657af143ca4d9f3ec8b9b59c32dce21c20eca08b157a8f4cad3275b0f652",
+      "input_ids_sha256": "8e35705e1d1218ca4eadcaaf6a0021ca681f32ab42bf889fc49f5556947148f8"
+    },
+    {
+      "position": 16,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:30967",
+      "n_tokens": 720,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 16,
+      "question_sha256": "f5aae85d5e91b28714f6ed048073314d49882d9f54a453b27e24584611dc5fa6",
+      "text_sha256": "60f9ccb95172fecae6c132387b25b3bcafa19f44a3106b870d8ac19e05acf5b1",
+      "input_ids_sha256": "8fbcdd24553b8b3cadd49feee33210ea3008f1bf9cde8fd4f565a56fb26a9420"
+    },
+    {
+      "position": 17,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:258",
+      "n_tokens": 521,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 17,
+      "question_sha256": "b44027d24f5b3996e2316225af7df25293a4363fe168cc39c21d45564fc7459f",
+      "text_sha256": "2d39d7c6c8e1543f0a007a0aac31c11ecaf4a1425ca5a4412efcc51f0cb47b5c",
+      "input_ids_sha256": "46d2381c02c056d4747a7e5b27002d2086efdaf64b9cddddaceb5d0dbf41b573"
+    },
+    {
+      "position": 18,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:815399",
+      "n_tokens": 513,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 18,
+      "question_sha256": "4463763e7e1df23bd134d232edd5394377cb43552dfe10687f104eb2d565969a",
+      "text_sha256": "3bca446864c2906b9ef1355a80fea0a82b6a512834bdef3023a8afe6f9085439",
+      "input_ids_sha256": "42c56d2b7fec4c8e691df6fafb64c46d91b2a84d8d50a96603db1b317d6e3b6d"
+    },
+    {
+      "position": 19,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:18560",
+      "n_tokens": 1009,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 19,
+      "question_sha256": "77086dd3e55001c59fe2e925f527fa28621504caa3fd73e096992c86595478e4",
+      "text_sha256": "f7c99881474a568a1a84f39502c5b072d8b7f5eff9e52596462cbf46fa2aa57c",
+      "input_ids_sha256": "befef4292fd41a8f3ba5a3279f13a71a075b22c3ea86df74ba3daeb378b92fe7"
+    },
+    {
+      "position": 20,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:33990",
+      "n_tokens": 220,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 20,
+      "question_sha256": "df623bd75a819f95f37b43a59044c5cf415607ee9830c387ee47794f0c7ec700",
+      "text_sha256": "0acac04332aca25318cb0b9d49f597f5f661cf06441ce19bcb85b24f8a3838f4",
+      "input_ids_sha256": "7d59e950e1d5cb7e11fc4159024229384bd394be45b7c690972917f824ae8959"
+    },
+    {
+      "position": 21,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:2578",
+      "n_tokens": 340,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 21,
+      "question_sha256": "34b6e025e54d5dde60a6c8678349637aabbd9e67110cb870e77e6532610b68de",
+      "text_sha256": "f8868f58d0db1673768b40554a9bdce9e61d40c46b39f82cfcabc2891e3cbb0b",
+      "input_ids_sha256": "7f3f9712a876f83c4f944c5dc3fd8715c4c3cd4faaf5b645818bf33e963260fc"
+    },
+    {
+      "position": 22,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:6834",
+      "n_tokens": 356,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 22,
+      "question_sha256": "af5d7576fddfb376f321dfeb9fce67270302dd9e1dd0c4fe545d4a5694c4683a",
+      "text_sha256": "7c08cfe964593c591cb04215b324e9fd6d7b372ef54890f20243595bd3ac9e33",
+      "input_ids_sha256": "c1072c823f4be0442e056d6dbbc8c762e5f88c86feb4392da5d8ec3788891e75"
+    },
+    {
+      "position": 23,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:4012",
+      "n_tokens": 284,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 23,
+      "question_sha256": "494c7790ed09111be0876ad302906cb83a653e712a9c764cd1aa966c1f95e788",
+      "text_sha256": "395dbf57da7bd0631e612962c3b71971f47fd597a8dbf8959d6d93c44d51503d",
+      "input_ids_sha256": "e61f5453c7f3bdfba8108701f3bcc5dbd90d9b35cec4c2a6d4d0c690692bf354"
+    },
+    {
+      "position": 24,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:27324",
+      "n_tokens": 263,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 24,
+      "question_sha256": "3a4d5292517a67d524b105ce0edb899f48da1ba763b01c0d208f541da178565f",
+      "text_sha256": "62a44d7e145b19963a3e7cc1a33df20e2a34973c305adcbcf15db8ca41fa0eb4",
+      "input_ids_sha256": "7a169c3ad20b38613191a3ed7f782b7267ebb99fa243093a1d3b0fb0c1e8ca4a"
+    },
+    {
+      "position": 25,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:7562",
+      "n_tokens": 323,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 25,
+      "question_sha256": "b2f5a0ec1c29e55ffa730276e535b435fcf7e2817422f24dc10834b040ec7d8c",
+      "text_sha256": "2bbff687f86b55dc79e83f36a6d2657a11bc231b4e539a41b7319f05d862f0bb",
+      "input_ids_sha256": "c56c12763514b32fc06aecd56c0ff6cf49ba8e641b20dd25fe35ffd631f68e2d"
+    },
+    {
+      "position": 26,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:753260",
+      "n_tokens": 333,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 26,
+      "question_sha256": "52ec63dad863d641fdfe292e3181b2e68c1f101408f6e3599346a982476705bd",
+      "text_sha256": "b7ed8fa5e68d298e69f5e5ed2481d0cd370751e605a68b384784c60bfaac0706",
+      "input_ids_sha256": "e9499c055206ff28381a0b7d03d30b9127fb0a22a5b9d62c378fd154856dc244"
+    },
+    {
+      "position": 27,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:791231",
+      "n_tokens": 320,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 27,
+      "question_sha256": "daf5446ce3cc4b99df648b7cd869a72a7de122d03df037ef5c39d57664bee4e3",
+      "text_sha256": "abe9407c363bda77f39724bd32bfa93c71232f768d7cd5ae3d44c32e5c2a052c",
+      "input_ids_sha256": "349c143bbb5be0e504dcccaad5145a2b2f9db9b5acadcbae61737036b0836706"
+    },
+    {
+      "position": 28,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:537401",
+      "n_tokens": 436,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 28,
+      "question_sha256": "ee063502a3956777aad63028e7a907a7fe3333c71affdab1a29fd887f51650dd",
+      "text_sha256": "b1f8acc798d2e0a0596feb741b7d4251274618206658d86e4e57d920418baf3e",
+      "input_ids_sha256": "be76108c534b8721c3da4aff8a2036883d36c14ea541e66f148dd25b0212b0d1"
+    },
+    {
+      "position": 29,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:3587",
+      "n_tokens": 501,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 29,
+      "question_sha256": "c6546fe63194af2a5474a8850a8ad2f32ddc1d2880bab20110822ba6c85b8a28",
+      "text_sha256": "c1e3b224ed7db1c3243c965f9ffb0dcfdaeeb1328895b6fa96fa445c7c3799bc",
+      "input_ids_sha256": "b7a78bb75d8708385ec6faf9cf1c53b5f9e88cea3c473723242e6ba4bdff5a5e"
+    },
+    {
+      "position": 30,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:814083",
+      "n_tokens": 441,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 30,
+      "question_sha256": "33cedeb5d0e71205f287d63930be95443c3a2dafcb49b705d1d35c723c43a8c5",
+      "text_sha256": "63a377ade50de0f4e0902fdd1e917b94805f48946f922f362c9eb1b506eb20bf",
+      "input_ids_sha256": "9b1ed16799b6a0a90cee9f092a59798c6081630e204d55ce7a81988b40ca2e8c"
+    },
+    {
+      "position": 31,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:4575",
+      "n_tokens": 399,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 31,
+      "question_sha256": "291c74df55003cfe1e3851cb066a201cf157fce3f65669fcb5be49a0f430e843",
+      "text_sha256": "053e24a23912a1a6f5d93573055b77d197ef31858333a0de939609d13b791663",
+      "input_ids_sha256": "24050b1af170a5065143a8309dc2fbd183be9657603c02a16a0bb61dfa55da17"
+    },
+    {
+      "position": 32,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:2818",
+      "n_tokens": 477,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 32,
+      "question_sha256": "905b80b5ca82dcc073e709820ab7c74bc9572f561a1a57a4f8d01a437472eeea",
+      "text_sha256": "42538d0d7dad789952870f67ae61d27f4de5d72ce1c3419a6815120437d60574",
+      "input_ids_sha256": "6fc5fc078923ca4327b7d8b1320f944355356354f98b34710cb501a6fb005d7c"
+    },
+    {
+      "position": 33,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:8673",
+      "n_tokens": 388,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 33,
+      "question_sha256": "1e3c4510f8d17279c55374c86a9c23cc20d56813f2f49093e3b15686097fc41a",
+      "text_sha256": "ae89210e867844c1424f8eae9eaaa310a48ad3e3628cbfbb032cb7ba39d2fbaf",
+      "input_ids_sha256": "644cd0def63e9d87af1715c987f4ac3e162ea3f42e7f24e67ea3ab08c53cd90c"
+    },
+    {
+      "position": 34,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:381181",
+      "n_tokens": 476,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 34,
+      "question_sha256": "151694d167edcc0f3cc85da8ca32142ed57db8664227c66472eaaa8b1b95aa36",
+      "text_sha256": "d6b1fc2f27e664bb565a8cc929987d0aa73d837f2279dfbc39c229934c98bf7b",
+      "input_ids_sha256": "d76c1cc1fb8e427c8e04eb70c072fd18dc20396b4c2539775b11e5cc3038daa7"
+    },
+    {
+      "position": 35,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:1554",
+      "n_tokens": 750,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 35,
+      "question_sha256": "a58ba8cec3bb345f19b9bc9d9bcca69eddb4c3106de0ec88d7b2d83ce6394598",
+      "text_sha256": "2a2a0a11c0985ab57593901fc45db53ed167431d5439d6251cc01faeabffcaf6",
+      "input_ids_sha256": "5d937bab662f76f6a9104f1d73ec22d9fa83bf39fd7f9c9e4ced88fa686c3285"
+    },
+    {
+      "position": 36,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:691353",
+      "n_tokens": 567,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 36,
+      "question_sha256": "2be3e140210001e08614c88347735a2ce09d21b3e69f10c282fb6a875562a6b9",
+      "text_sha256": "ac71b0f86613856551d111468883d1bd9820eda2cd412788987219d969923528",
+      "input_ids_sha256": "1e04f55ff30d5729d57329059eb6749e271c7661f908ddfa2ed498af6a318889"
+    },
+    {
+      "position": 37,
+      "domain": "general",
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:3228",
+      "n_tokens": 569,
+      "parent_path": "data/calibration_sets/domain-v1/general/seed-42/b18000.jsonl",
+      "parent_position": 37,
+      "question_sha256": "1c489f86223340ea5c93824c9f0d7e2056996e1686fb2a6f91b2fe53753d3ac4",
+      "text_sha256": "4f79115d9258b458cb7e10a99b03246ce46a446adbab1b5c07ba6d9d013a49cd",
+      "input_ids_sha256": "d6ef182065c8a81b57add2d5659aa5f14a105c7ffbdff9dabb641ad70292221b"
+    },
+    {
+      "position": 38,
+      "domain": "math",
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:794079",
+      "n_tokens": 544,
+      "parent_path": "data/calibration_sets/domain-v1/math/seed-42/b18000.jsonl",
+      "parent_position": 38,
+      "question_sha256": "b3a8ed8dd2d8c390ee193f10de482e1e5ea804c772261d67146c578116987c23",
+      "text_sha256": "b00d03b15897fce1a5314bb94f049ab79a2f6d8348c1e66e2cc8438bb1b2037f",
+      "input_ids_sha256": "8e3d333c58dc6e858aeec96afe7fe8326c746b1254d1ed7c9debc0624ab5fce8"
+    },
+    {
+      "position": 39,
+      "domain": "code",
+      "sample_id": "magicoder:5f839b1f368a76b161028bb9edff055db34022b2:41764",
+      "n_tokens": 1013,
+      "parent_path": "data/calibration_sets/domain-v1/code/seed-42/b18000.jsonl",
+      "parent_position": 39,
+      "question_sha256": "19b310e3c895376391e5ba504d8f8235cec267736ce9bb8bce880cc1d691c5ba",
+      "text_sha256": "29a94bd7bdf21b7ffc45bc2ff61e996cf454bb0f21047c211f7235789088c90e",
+      "input_ids_sha256": "99aa6c4e54368891467a410af867bd2db4fbb9c5592a01dbd571fab876662347"
+    }
+  ]
+}

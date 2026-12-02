@@ -1,0 +1,24 @@
+{
+  "protocol": "wina-domain-calibration-v1",
+  "hash_mode": "UTF-8 normalized LF for source; raw bytes for input manifest",
+  "corpus_manifest_sha256": "e82e5b731fbb5da3c3f40e8a9b8b0e5e48a6898ba0737f01ff7678ccfde2bf7f",
+  "addon_sources": {
+    "reproduction/domain_calibration/allocate.py": "1972147aee703d3da25dfd078d50e708f581d401087ff83dca4c413e0486f669",
+    "reproduction/domain_calibration/collect.py": "ee1c1bea4f3c9eaacdd0090da35df337eef753af230545fee021c0e28f6cb90b",
+    "reproduction/domain_calibration/run.py": "5dd9391bba4ffcd5a76fddae856026f0f8a2734c4b433e684e53c51b08a7b40d",
+    "reproduction/domain_calibration/support.py": "8af792f5b9de2512461e97eb01a83dc3f5aec4060257f003922357c5b7c2d901",
+    "reproduction/domain_calibration/test_adapter.py": "4efbcc502a4712927bacb718b9ea04383e71e94d41765dab4a7e477cc110c313",
+    "reproduction/calibration_audit/verify_calibration_inputs.py": "fb798aa71a2c5e64521010c4d5d67ff08f1c31c5456942bce12e680aeff2944a"
+  },
+  "runtime_sources": {
+    "wina/decoder_layer.py": "71fbed5f27ddd476c7888eaec070958a102b85264462bd0f6abcad1aceea4914",
+    "wina/grab_acts.py": "66545283eb5038777b6d1191e5cb8a84bcc6585bd999b3c315fa3986909a3d5b",
+    "wina/greedyopt.py": "803ea7aac14ce78d305f8a414d8aeb170e31ba3063d92c587f4e51bcf1e8b7c2",
+    "wina/mlp.py": "74d9172d2091139071b26af7387b2380628e3ac63dd2fa64f1a4a506d69b42c2",
+    "wina/model.py": "0ffd176c50795ea67597d27d95989bc12744e4f71c189110d17a7b6f8bd66912",
+    "wina/self_attn.py": "dc5e968831978732960478f5f4c63bd5a5929ced8ce5d9dcf9329e1e7a9e6f6a",
+    "utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "utils/utils.py": "552de89c4e383850cecd917085db1bd455a653b264331cff0c76f6ed42316abc",
+    "utils/tensor_transform.py": "16dc956b1ea41cdbb0b92fb47263acda4c6197f4b1ee55a3528da7c5306615c1"
+  }
+}

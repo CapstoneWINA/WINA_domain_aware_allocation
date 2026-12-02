@@ -1,0 +1,58 @@
+{
+  "counts": {
+    "no_robots": {
+      "measured_rows": 8371,
+      "calibration_before_length": 6790,
+      "calibration_eligible": 5077,
+      "dev_before_length": 1580,
+      "dev_eligible": 1152,
+      "excluded_exact_reference": 1
+    },
+    "numina": {
+      "measured_rows": 50000,
+      "calibration_before_length": 39932,
+      "calibration_eligible": 37224,
+      "dev_before_length": 10068,
+      "dev_eligible": 9380
+    },
+    "magicoder": {
+      "measured_rows": 64469,
+      "calibration_before_length": 51518,
+      "calibration_eligible": 51148,
+      "dev_before_length": 12951,
+      "dev_eligible": 12835
+    }
+  },
+  "selection_exclusions": [
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:1505",
+      "domain": "general",
+      "reason": "exact_reference_overlap",
+      "flags": [
+        "exact_eval_reference_match",
+        "no_robots_train_test_question_overlap"
+      ],
+      "references": [
+        {
+          "benchmark": "mmlu",
+          "role": "eval",
+          "id": "astronomy:237"
+        }
+      ]
+    }
+  ],
+  "length_profile_identity": {
+    "no_robots": {
+      "path": "reports/calibration_token_budget_20261101/no_robots_lengths.parquet",
+      "sha256": "8d86729acad489f030e04701aa82f110bfe6988bae7f2c75efe6de1c3ec26886"
+    },
+    "numina": {
+      "path": "reports/calibration_token_budget_20261101/numina_lengths.parquet",
+      "sha256": "1ecafbb820f4eb97cde60ec04a980ee2ccf23beb27ee29a5db0f03975d6be21f"
+    },
+    "magicoder": {
+      "path": "reports/calibration_token_budget_20261101/magicoder_lengths.parquet",
+      "sha256": "39da71c0becbc44dc33044c48f9d426294dc90f521d61eeb110ebfc35c07d0b5"
+    }
+  }
+}

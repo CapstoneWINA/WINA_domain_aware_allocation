@@ -1,0 +1,64 @@
+[
+  {
+    "name": "piqa",
+    "role": "eval",
+    "rows": 1838,
+    "path": "cache/huggingface/datasets/piqa/plain_text/1.1.0/6c611c1a9bf220943c4174e117d3b660859665baf1d43156230116185312d011/piqa-validation.arrow",
+    "sha256": "6e14731c78016adc6a5738d661111f5cb4c6bce461c454561eb66be4abc39222"
+  },
+  {
+    "name": "allenai___ai2_arc",
+    "role": "eval",
+    "rows": 1172,
+    "path": "cache/huggingface/datasets/allenai___ai2_arc/ARC-Challenge/0.0.0/210d026faf9955653af8916fad021475a3f00453/ai2_arc-test.arrow",
+    "sha256": "0592593550991cb695a5abef37dbddff820d419c846b69b64877e5f5d90d7462"
+  },
+  {
+    "name": "winogrande",
+    "role": "eval",
+    "rows": 1267,
+    "path": "cache/huggingface/datasets/winogrande/winogrande_xl/0.0.0/01e74176c63542e6b0bcb004dcdea22d94fb67b5/winogrande-validation.arrow",
+    "sha256": "992af8404b202ada4356228ed2ebb27f10495126efdf78678ced33e94e82b830"
+  },
+  {
+    "name": "hellaswag",
+    "role": "eval",
+    "rows": 10042,
+    "path": "cache/huggingface/datasets/hellaswag/default/0.0.0/218ec52e09a7e7462a5400043bb9a69a41d06b76/hellaswag-validation.arrow",
+    "sha256": "5d21a8cf3f95280f2916128ed480c6b518a11aacb18b1ea200eefd8c0b92c16b"
+  },
+  {
+    "name": "gsm8k",
+    "role": "eval",
+    "rows": 1319,
+    "path": "cache/huggingface/datasets/gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866/gsm8k-test.arrow",
+    "sha256": "45965b000311d1550e5619b60b5bf31cf76edebfd8b8eddc62a876fbf8c9be95"
+  },
+  {
+    "name": "gsm8k",
+    "role": "fewshot_pool_not_all_used",
+    "rows": 7473,
+    "path": "cache/huggingface/datasets/gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866/gsm8k-train.arrow",
+    "sha256": "6146bca074f4c6c5e07de7e96cc968adab3833dbdafeda21830f27558eea3d9b"
+  },
+  {
+    "name": "mmlu",
+    "role": "dev_reference_not_used_for_zero_shot",
+    "rows": 285,
+    "path": "cache/calibration_audit_20261031/mmlu_reference/c30699e8356da336a370243923dbaf21066bb9fe/all/dev-00000-of-00001.parquet",
+    "sha256": "2b19bde1ed8ca6b482fb283abc90e8e0d9d228947029c0b91795d64b28b3bc3f"
+  },
+  {
+    "name": "mmlu",
+    "role": "eval",
+    "rows": 14042,
+    "path": "cache/calibration_audit_20261031/mmlu_reference/c30699e8356da336a370243923dbaf21066bb9fe/all/test-00000-of-00001.parquet",
+    "sha256": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7"
+  },
+  {
+    "name": "humaneval_plus",
+    "rows": 164,
+    "path": "reports/remote_audit_20261028/he-evaluation-ready/data/HumanEvalPlus-v0.1.10.jsonl",
+    "sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f"
+  }
+]

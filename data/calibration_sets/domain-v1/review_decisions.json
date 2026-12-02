@@ -1,0 +1,109 @@
+{
+  "scope": "Flagged source records reviewed; no claim of semantic validation of every QA",
+  "records": [
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:1170",
+      "flags": [
+        "math_keyword_review"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Retained as requested; keyword flags are not an automatic semantic domain filter."
+    },
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:2218",
+      "flags": [
+        "math_keyword_review"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Retained as requested; keyword flags are not an automatic semantic domain filter."
+    },
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:3344",
+      "flags": [
+        "code_keyword_review"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Retained as requested; keyword flags are not an automatic semantic domain filter."
+    },
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:3890",
+      "flags": [
+        "math_keyword_review"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Retained as requested; keyword flags are not an automatic semantic domain filter."
+    },
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:3969",
+      "flags": [
+        "math_keyword_review"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Retained as requested; keyword flags are not an automatic semantic domain filter."
+    },
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:5271",
+      "flags": [
+        "math_keyword_review"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Retained as requested; keyword flags are not an automatic semantic domain filter."
+    },
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:6055",
+      "flags": [
+        "math_keyword_review"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Retained as requested; keyword flags are not an automatic semantic domain filter."
+    },
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:6612",
+      "flags": [
+        "math_keyword_review"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Retained as requested; keyword flags are not an automatic semantic domain filter."
+    },
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:7175",
+      "flags": [
+        "math_keyword_review"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Retained as requested; keyword flags are not an automatic semantic domain filter."
+    },
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:7211",
+      "flags": [
+        "math_keyword_review"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Retained as requested; keyword flags are not an automatic semantic domain filter."
+    },
+    {
+      "sample_id": "no_robots:e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b:9238",
+      "flags": [
+        "math_keyword_review"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Retained as requested; keyword flags are not an automatic semantic domain filter."
+    },
+    {
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:84291",
+      "flags": [
+        "proof_answer_word_problem_label"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Proof-style reasoning is present; source labels preserved and the metadata discrepancy remains visible. Not a full mathematical correctness proof."
+    },
+    {
+      "sample_id": "numina:1b05109f9e5c1ad06c0663519502416c30b300f8:179989",
+      "flags": [
+        "proof_answer_word_problem_label"
+      ],
+      "decision": "retain_with_flag",
+      "rationale": "Proof-style reasoning is present; source labels preserved and the metadata discrepancy remains visible. Not a full mathematical correctness proof."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-09-16T14:26:24.126671+00:00",
+  "note": "Revisions locked for our run, not author-reported historical revisions.",
+  "model": {
+    "id": "Qwen/Qwen2.5-7B",
+    "revision": "d149729398750b98c0af14eb82c78cfe92750796"
+  },
+  "datasets": {
+    "tatsu-lab/alpaca": {
+      "id": "tatsu-lab/alpaca",
+      "revision": "dce01c9b08f87459cf36a430d809084718273017"
+    },
+    "piqa": {
+      "id": "ybisk/piqa",
+      "revision": "2e8ac2dffd59bac8c3c6714948f4c551a0848bb0"
+    },
+    "allenai/ai2_arc": {
+      "id": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453"
+    },
+    "winogrande": {
+      "id": "allenai/winogrande",
+      "revision": "01e74176c63542e6b0bcb004dcdea22d94fb67b5"
+    },
+    "hellaswag": {
+      "id": "Rowan/hellaswag",
+      "revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76"
+    },
+    "hails/mmlu_no_train": {
+      "id": "hails/mmlu_no_train",
+      "revision": "b2e1ec9aa795adafe68e8e983248dbd4b52a1c60"
+    },
+    "gsm8k": {
+      "id": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866"
+    }
+  }
+}

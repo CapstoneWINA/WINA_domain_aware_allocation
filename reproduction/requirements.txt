@@ -1,0 +1,35 @@
+# Upstream's explicitly pinned versions are preserved.
+# FlashAttention is installed separately AFTER torch, with --no-build-isolation.
+torch==2.4.0
+transformers==4.50.0
+evaluate==0.4.0
+sacrebleu==2.4.3
+scikit-learn==1.5.1
+sqlitedict==2.1.0
+peft==0.12.0
+more-itertools==10.6.0
+pytablewriter==1.2.1
+# The following are OUR reproducibility choices, not author-reported versions.
+accelerate==1.5.2
+datasets==3.5.0
+huggingface-hub==0.29.3
+tokenizers==0.21.1
+safetensors==0.5.3
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==19.0.1
+fsspec==2024.12.0
+sentencepiece==0.2.0
+tiktoken==0.9.0
+blobfile==3.0.0
+msgspec==0.19.0
+protobuf==5.29.4
+packaging==24.2
+triton==3.0.0; sys_platform == 'linux'
+# Imported by the vendored evaluation harness / useful during build.
+rouge-score==0.1.2
+jsonlines==4.0.0
+nltk==3.9.1
+psutil==7.0.0
+chardet==5.2.0
+requests==2.32.3

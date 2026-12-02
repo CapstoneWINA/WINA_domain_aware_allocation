@@ -1,0 +1,23 @@
+/etc/
+/.venv/
+/.venv-wina/
+/cache/
+/upstream/
+/runtime/
+/runs/
+/tmp/
+/reproduction/checks/
+/reproduction/model-path.txt
+/reproduction/humaneval/scorer/scorer-image.json
+/reproduction/humaneval/scorer/scores/
+/reproduction/humaneval/scorer/data/
+/reproduction/humaneval/scorer/cases/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Documentation is maintained in a separate manual; publish only the root README.
+*.[mM][dD]
+!/README.md

@@ -1,0 +1,63 @@
+{
+  "model": "Qwen/Qwen2.5-7B",
+  "model_variant": "Base",
+  "tokenizer_revision": "d149729398750b98c0af14eb82c78cfe92750796",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "serialization": "Question:\n{question}\n\nAnswer:\n{answer}",
+  "add_special_tokens": false,
+  "append_eos": false,
+  "chat_template": false,
+  "truncation": false,
+  "padding": false,
+  "packing": false,
+  "calibration_batch_size": 1,
+  "input_length_min": 128,
+  "input_length_max": 1024,
+  "wina_last_fraction": 0.25,
+  "question_deduplication_within_selected_set": "NFKC + casefold + whitespace collapse; SHA256",
+  "dev_split": "SHA256(budget-dev-v1: + normalized_question_sha256), first 8 bytes big-endian integer mod 10 < 2",
+  "token_ids_hash_encoding": "SHA256 of UTF-8 JSON integer array with separators comma and colon, no spaces",
+  "version": "mixed-v1-preview",
+  "purpose": "Seed-42 pre-execution input review; no optimality claim",
+  "seed": 42,
+  "total_examples": 40,
+  "total_tokens": 18000,
+  "domain_examples": {
+    "general": 14,
+    "math": 13,
+    "code": 13
+  },
+  "domain_tokens": {
+    "general": 6000,
+    "math": 6000,
+    "code": 6000
+  },
+  "budget_scope": "Whole mixed corpus; each source row's budget_tokens=18000 remains correct for this total",
+  "parent_version": "domain-v1",
+  "selection_pool": "Only the three frozen seed-42 b18000 inputs (120 candidate QAs)",
+  "selection_algorithm": "Seeded exact-cardinality subset sum: Math 13/6000, Code 13/6000, General remaining 14/6000; first partition with tail-token spread <=1 within 100 attempts",
+  "selection_seed": 42,
+  "max_selection_attempts": 100,
+  "max_domain_tail_token_difference": 1,
+  "preserve_complete_global_length_vector_and_order": true,
+  "content_quota_optimization": false,
+  "benchmark_scores_used_for_selection": false,
+  "dev_policy": "Reuse unchanged domain-v1/dev/{domain}.jsonl; never add dev to calibration",
+  "planned_domain_mean_weights": {
+    "general": {
+      "numerator": 1,
+      "denominator": 3
+    },
+    "math": {
+      "numerator": 1,
+      "denominator": 3
+    },
+    "code": {
+      "numerator": 1,
+      "denominator": 3
+    }
+  },
+  "objective_implemented": false,
+  "gpu_execution_performed": false,
+  "limitation": "Sampling feasibility and input integrity do not prove semantic correctness or best benchmark performance"
+}
