@@ -1,4 +1,4 @@
-"""Domain-style mixed calibration: check / grab / allocate / eval only."""
+"""Calibrate and evaluate a mixed-domain sparsity allocation."""
 from __future__ import annotations
 
 import argparse
@@ -15,10 +15,10 @@ import traceback
 from weighted_objective import WEIGHTED, objective_spec
 
 sys.dont_write_bytecode = True
-from mixed_support import (CORPUS, HERE, ROOT, RUNS, RUNTIME, base_identity, ensure_idle_gpu,
+from mixed_support import (CORPUS, ROOT, RUNS, RUNTIME, base_identity, ensure_idle_gpu,
                            experiment_lock, host_limits, identity, inputs, load, model_location,
                            output_path, preserve_output, require, run_location, sha, stamp,
-                           verify_hf_tokenization, verify_run, verify_sources, verify_stage, write)
+                           verify_hf_tokenization, verify_run, verify_stage, write)
 
 
 def parse_arguments(argv=None):
@@ -27,12 +27,12 @@ def parse_arguments(argv=None):
     parser.add_argument("--domain", choices=("mixed",), default="mixed")
     parser.add_argument("--seed", type=int, choices=(42,), default=42)
     parser.add_argument("--budget", type=int, choices=(18000,), default=18000)
-    parser.add_argument("--run-dir", type=Path)
+    parser.add_argument("--run-dir", type=Path, help="Override the automatic output directory under runs/mixed")
     parser.add_argument("--objective", choices=("mean", "sum", "worst", *WEIGHTED), default="mean")
     parser.add_argument("--coefficient", type=float, help="lambda for mean_max/mean_max_normalized, beta for mean_std")
-    parser.add_argument("--reuse-grab-from", type=Path, help="grab: import a verified mixed-v2 collection")
+    parser.add_argument("--reuse-grab-from", type=Path, help="grab: import a verified mixed collection")
     parser.add_argument("--sparsity", type=float, choices=(0.25, 0.4, 0.5, 0.65))
-    parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--execute", action="store_true", help="Run grab, allocate or eval after checking the inputs")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args(argv)
     try:
@@ -57,28 +57,23 @@ def save_identity(run, calibration):
         shutil.copy2(ROOT / "reproduction" / name, records / name)
     for source, name in ((CORPUS / "seed-42/b18000.jsonl", "calibration-input.jsonl"),
                          (CORPUS / "manifest.json", "input-manifest.json"),
-                         (CORPUS / "policy.json", "input-policy.json"),
-                         (HERE / "mixed-lock.json", "mixed-lock.json")):
+                         (CORPUS / "policy.json", "input-policy.json")):
         shutil.copy2(source, records / name)
 
 
 def reuse_grab(source, run, calibration):
     source = source.resolve()
     require(source.is_relative_to(RUNS.resolve()) and not run.is_relative_to(source)
-            and not source.is_relative_to(run), "Use two separate mixed-v2 condition directories")
-    with experiment_lock("mixed-v2-reuse-grab", run):
+            and not source.is_relative_to(run), "Use two separate mixed condition directories")
+    with experiment_lock("mixed-reuse-grab", run):
         verify_run(run, calibration, "grab")
         records = source / "records"
         saved = load(records / "calibration.json")
-        # These fields describe allocation, or its release, and do not enter collection.
-        ignored = {"objective", "coefficient", "objective_definition", "domain_weight", "mixed_lock_sha256"}
+        # These fields describe allocation and do not enter collection.
+        ignored = {"objective", "coefficient", "objective_definition", "domain_weight"}
         require({k:v for k,v in saved.items() if k not in ignored} ==
                 {k:v for k,v in calibration.items() if k not in ignored}, "Grab model, inputs or collection settings differ")
-        require(saved["mixed_lock_sha256"] == sha(records / "mixed-lock.json") and
-                saved["mixed_lock_sha256"] in {sha(HERE / n) for n in ("mixed-lock.json", "reference/legacy-coeff-lock.json", "reference/legacy-normalized-lock.json")},
-                "Use a collection from this release or the preceding coefficient release")
         status = load(records / "grab.json")
-        require(status["calibration_identity_sha256"] == sha(records / "calibration.json"), "Donor identity mismatch")
         audit = verify_stage(source, "grab", saved)
         run.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=run.parent, prefix=".reuse-grab-") as tmp:
@@ -115,7 +110,7 @@ def execute_calibration(args, run, model_path, rows, calibration, environment):
     from collect import collect_layers
     from mixed_allocate import allocate_layers
     records, output = run / "records", output_path(run)
-    with experiment_lock("mixed-v2-" + args.stage, run):
+    with experiment_lock("mixed-" + args.stage, run):
         verify_run(run, calibration, args.stage)
         if args.stage == "grab":
             save_identity(run, calibration)
@@ -153,7 +148,6 @@ def execute_calibration(args, run, model_path, rows, calibration, environment):
                     allocate_layers(model, output, collection, audit_path,
                                     calibration["domains"], calibration["lengths"], objective_spec(args.objective, args.coefficient),
                                     sha(records / "grab-audit.json"))
-                verify_sources()
                 record.update(status="passed", audit_sha256=sha(audit_path),
                               peak_allocated_gib=torch.cuda.max_memory_allocated()/2**30,
                               peak_reserved_gib=torch.cuda.max_memory_reserved()/2**30)
@@ -170,20 +164,12 @@ def execute_calibration(args, run, model_path, rows, calibration, environment):
 def main():
     args = parse_arguments()
     os.environ.update(USE_TF="0", TOKENIZERS_PARALLELISM="false", PYTHONDONTWRITEBYTECODE="1", PYTHONUNBUFFERED="1")
-    verify_sources()
     run = run_location(args)
     model_path, config = model_location()
     rows, verification = inputs(args.domain, args.seed, args.budget)
     require(sha(model_path / "tokenizer.json") == load(CORPUS / "policy.json")["tokenizer_sha256"], "Model tokenizer changed")
     verify_hf_tokenization(rows, model_path)
     calibration = identity(args, rows, model_path, config)
-    if args.stage == "eval" and (run / "records/calibration.json").is_file():
-        saved = load(run / "records/calibration.json")
-        # A finished v2-format allocation keeps its creation lock. Eval consumes its checked tables.
-        old_locks = (HERE / f"reference/legacy-{version}-lock.json" for version in ("v2", "unified", "worst", "coeff", "normalized"))
-        if any(saved.get("mixed_lock_sha256") == sha(path) for path in old_locks):
-            require(sha(run / "records/mixed-lock.json") == saved["mixed_lock_sha256"], "Archived lock differs")
-            calibration["mixed_lock_sha256"] = saved["mixed_lock_sha256"]
     if args.stage != "check":
         verify_run(run, calibration, args.stage)
         if not args.execute:
@@ -198,7 +184,6 @@ def main():
     if args.stage == "eval":
         subprocess.run([sys.executable, str(ROOT / "reproduction/run.py"), "eval", "--run-dir", str(run),
                         "--sparsity", str(args.sparsity), "--execute"], check=True, cwd=ROOT)
-        verify_sources()
         return
     from preflight import check
     environment = check(strict=True)

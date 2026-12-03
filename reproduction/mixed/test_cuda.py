@@ -1,4 +1,4 @@
-"""Standalone tiny CUDA regression; no automatic smoke stage in the v2 runner."""
+"""Exercise mixed allocation and dev scoring on a tiny CUDA model."""
 import copy
 import json
 import math
@@ -7,14 +7,13 @@ import shutil
 import sys
 import tempfile
 
-from mixed_support import ROOT, RUNTIME, experiment_lock, require, sha, verify_sources, write
+from mixed_support import ROOT, RUNTIME, experiment_lock, require, sha, write
 from mixed_allocate import allocate_layers
 from collect import collect_layers
 
 
 def main():
     import torch
-    verify_sources()
     require(torch.cuda.is_available(), "CUDA required for this standalone test")
     sys.path.insert(0, str(RUNTIME))
     from transformers import Qwen2Config
@@ -42,7 +41,7 @@ def main():
 
     checks = ROOT / "reproduction/checks"
     checks.mkdir(parents=True, exist_ok=True)
-    with experiment_lock("mixed-v2-test", checks), tempfile.TemporaryDirectory(prefix="mixed-v2-tiny-", dir=checks) as temporary:
+    with experiment_lock("mixed-test", checks), tempfile.TemporaryDirectory(prefix="mixed-tiny-", dir=checks) as temporary:
         base = Path(temporary)
         collection = base / "collection"
         source = model(collection / "histograms", True)
@@ -95,9 +94,9 @@ def main():
         rows = [{"domain": domains[i], "input_ids": tokens[i]} for i in range(3)]
         dev = measure(target, rows, tables)
         require(dev["0.0"]["max"] == 0 and dev["0.5"]["mean"] > 0, "Tiny dev scorer did not distinguish dense/sparse")
-    write(checks / "mixed-v2-cuda-test.json", {"status": "passed", "torch": torch.__version__,
+    write(checks / "mixed-cuda-test.json", {"status": "passed", "torch": torch.__version__,
           "gpu": torch.cuda.get_device_name(0), "samples": 40, "tiny_layers": 2, "full_7b_execution_validated": False})
-    print("MIXED_V2_CUDA_TEST_PASSED (tiny model only)")
+    print("MIXED_CUDA_TEST_PASSED (tiny model only)")
 
 
 if __name__ == "__main__":

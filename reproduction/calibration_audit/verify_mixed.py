@@ -1,4 +1,4 @@
-"""Independently verify mixed preview inputs; no GPU, model, or candidate code execution."""
+"""Verify the published mixed QA, tokens, domain quotas and deterministic selection."""
 from __future__ import annotations
 
 import argparse
@@ -174,11 +174,8 @@ def verify(directory, check_sources=False):
         unique = {r["sample_id"]: r for r in rows}
         result["source_check"] = {"status": "passed", "selected_original_QA_compared": check_originals(unique, parent_manifest), "pyarrow_version": pyarrow.__version__}
         result["reference_check"] = check_references(PARENT, unique)
-    from build_mixed_preview import build_artifacts
+    from build_mixed import build_artifacts
     regenerated = build_artifacts()
-    # The public repository omits review documents; frozen inputs remain mandatory.
-    regenerated = {name: content for name, content in regenerated.items()
-                   if Path(name).suffix.lower() != ".md"}
     check(all((directory / name).read_bytes() == content for name, content in regenerated.items()), "Seed-42 reproduction differs")
     result["seed42_reproducibility"] = {"status": "passed", "byte_identical_artifacts": sorted(regenerated)}
     return result
@@ -186,23 +183,22 @@ def verify(directory, check_sources=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--directory", type=Path, default=ROOT / "data/calibration_sets/mixed-v1-preview")
-    parser.add_argument("--deps", type=Path, default=ROOT / "tmp/mixed-domain-validation-deps")
+    parser.add_argument("--directory", type=Path, default=ROOT / "data/calibration_sets/mixed")
+    parser.add_argument("--report", type=Path, help="Optionally save the verification report as JSON")
     parser.add_argument("--check-sources", action="store_true")
     args = parser.parse_args()
     os.environ.setdefault("RAYON_NUM_THREADS", "2")
     os.environ.setdefault("PYTHONDONTWRITEBYTECODE", "1")
     sys.dont_write_bytecode = True
-    if args.deps.is_dir():
-        sys.path.insert(0, str(args.deps.resolve()))
     directory = args.directory.resolve()
     result = verify(directory, args.check_sources)
-    destination = directory / "validation.json"
-    temporary = destination.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temporary.replace(destination)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    print(f"MIXED_PREVIEW_VERIFIED {destination}")
+    report = json.dumps(result, ensure_ascii=False, indent=2)
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        with args.report.open("x", encoding="utf-8", newline="\n") as stream:
+            stream.write(report + "\n")
+    print(report)
+
 
 
 if __name__ == "__main__":

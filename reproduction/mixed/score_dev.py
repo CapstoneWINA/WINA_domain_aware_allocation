@@ -7,9 +7,8 @@ from pathlib import Path
 import sys
 import tempfile
 
-from mixed_support import (CORPUS, HERE, ROOT, RUNTIME, checked_file, ensure_idle_gpu, experiment_lock,
-                           load, model_location, output_path, require, sha, stamp, verify_hf_tokenization,
-                           verify_sources, write)
+from mixed_support import (CORPUS, ROOT, RUNTIME, checked_file, ensure_idle_gpu, experiment_lock,
+                           load, model_location, output_path, require, sha, stamp, verify_hf_tokenization, write)
 from allocate import validate_lookup
 from mixed_objective import COUNTS, DOMAINS, WEIGHTS
 from weighted_objective import objective_spec
@@ -49,17 +48,12 @@ def read_lookup(run):
     require(record["status"] == "passed" and record["audit_sha256"] == sha(audit_path)
             and record["calibration_identity_sha256"] == sha(records / "calibration.json"), "Incomplete allocation or identity mismatch")
     audit = load(audit_path)
-    references = [HERE / "mixed-lock.json", *HERE.glob("reference/legacy-*-lock.json")]
-    require(cal["mixed_lock_sha256"] == sha(records / "mixed-lock.json") and
-            any(sha(p) == cal["mixed_lock_sha256"] for p in references), "Unknown allocation implementation")
     require(cal["input_sha256"] == sha(CORPUS / "seed-42/b18000.jsonl") and cal["manifest_sha256"] == sha(CORPUS / "manifest.json")
             and cal["data_seed"] == 42 and cal["tokens"] == 18000 and audit["status"] == "passed", "Calibration mismatch")
     spec = audit["objective"]
-    if cal["protocol"] == "wina-mixed-calibration-v1":
-        require(spec in ("mean", "sum"), "Unexpected v1 objective")
-    else:
-        require(cal["protocol"] == "wina-mixed-calibration-v2" and spec == objective_spec(cal["objective"], cal.get("coefficient")),
-                "Calibration objective/coefficient mismatch")
+    require(cal["protocol"] == "mixed" and cal["domain"] == "mixed"
+            and spec == objective_spec(cal["objective"], cal.get("coefficient")),
+            "Expected a mixed allocation with matching objective and coefficient")
     require(cal["domains"] == audit["domains"] and Counter(audit["domains"]) == COUNTS and
             set(audit["layers"]) == {str(i) for i in range(28)}, "Wrong layer/domain count")
     hashes = {}
@@ -112,7 +106,6 @@ def measure(model, rows, tables, device="cuda"):
 
 
 def score(args):
-    verify_sources()
     rows, hashes = dev_inputs()
     cal, spec, tables_hash = read_lookup(args.run_dir)
     if not args.execute:
@@ -143,7 +136,7 @@ def score(args):
             results = measure(model, rows, tables)
         profile = {"metric": METRIC, "dev_sha256": hashes, "sample_ids": [r["sample_id"] for r in rows],
                    "input_sha256": cal["input_sha256"], "model_config_sha256": cal["model_config_sha256"],
-                   "model_revision": model_path.name, "sparsities": SPARSITIES, "scorer_lock": sha(HERE/"mixed-lock.json")}
+                   "model_revision": model_path.name, "sparsities": SPARSITIES}
         write(report, {"status": "passed", "profile": profile, "objective": spec, "lookup_sha256": tables_hash,
                        "run": str(args.run_dir.resolve()), "allocate_audit_sha256": sha(args.run_dir/"records/allocate-audit.json"),
                        "results": results, "environment": environment})
@@ -154,13 +147,8 @@ def score(args):
 
 def compare(baseline, candidate, tolerance):
     require(math.isfinite(tolerance) and tolerance >= 0, "Invalid relative tolerance")
-    profiles = [dict(report["profile"]) for report in (baseline, candidate)]
-    # These two releases use the same dev inputs, measurement and summarization.
-    locks = {sha(HERE / n) for n in ("reference/legacy-coeff-lock.json", "reference/legacy-normalized-lock.json", "mixed-lock.json")}
-    if all(p.get("scorer_lock") in locks for p in profiles):
-        for p in profiles:
-            del p["scorer_lock"]
-    require(baseline["status"] == candidate["status"] == "passed" and profiles[0] == profiles[1]
+    require(baseline["status"] == candidate["status"] == "passed"
+            and baseline["profile"] == candidate["profile"]
             and baseline["objective"] == "mean", "Pass matched dev reports and the mixed-mean baseline")
     require(set(baseline["results"]) == set(candidate["results"]) == {str(s) for s in SPARSITIES}, "Incomplete dev results")
     ratios = []

@@ -1,9 +1,8 @@
 {
   "schema_version": 1,
-  "version": "mixed-v1-preview",
-  "status": "preview_inputs_created",
+  "name": "mixed",
   "seed": 42,
-  "policy_sha256": "480bab39a37cc7d9ed9e3557d8407ce5fdb53e252909d0ab1c0da665d8cbfff8",
+  "policy_sha256": "fa1d3ab20a0765a9493ea0d68f5101170c691a199b923d40d639e80e9a9d9913",
   "parent_manifest": {
     "path": "data/calibration_sets/domain-v1/manifest.json",
     "sha256": "e82e5b731fbb5da3c3f40e8a9b8b0e5e48a6898ba0737f01ff7678ccfde2bf7f"
@@ -68,10 +67,7 @@
     "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
     "revision": "d149729398750b98c0af14eb82c78cfe92750796"
   },
-  "builder": {
-    "path": "reproduction/calibration_audit/build_mixed_preview.py",
-    "sha256": "b2ec1ff9960290df98834995545d11ddefad862938e07dd605acdef682469e4d"
-  },
+  "builder": "reproduction/calibration_audit/build_mixed.py",
   "selection_attempt": 6,
   "domain_slot_indices_zero_based": {
     "general": [

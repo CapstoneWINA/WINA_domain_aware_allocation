@@ -1,7 +1,0 @@
-{
-  "objective_sha256": "d38057cde2035f5c07236916f3de20fa5a96f4175fe004a7cb1efdd6eabad3f1",
-  "process_layer_lf_sha256": "ed6d1c733866e8cbdedcd838b23c66efd98ae41f08c80558c244afe4b1c8af03",
-  "legacy_lock_sha256": "bff687cf5c4655c36f23491981aabc11e057ce6ea1fee0f11deb0f5544920bee",
-  "claim": "Added worst=max(domain means). Removing only its branch recovers the original objective module AST. Complete process_layer source retained. No new GPU performance validation.",
-  "legacy_objective_sha256": "4d411fa2fd362f80615a151774655a2a7cf83fca8eb50058c73b9e4863debb9d"
-}

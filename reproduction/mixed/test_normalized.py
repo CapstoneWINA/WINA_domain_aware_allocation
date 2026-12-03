@@ -1,13 +1,12 @@
 import contextlib
 import math
 from pathlib import Path
-import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from mixed_objective import DOMAINS, candidates, WEIGHTS
-from mixed_support import HERE, identity, load, output_path, sha, verify_stage, write
+from mixed_support import identity, load, output_path, sha, verify_stage, write
 from test_cli import parse_arguments, runner
 from weighted_objective import NORMALIZED, aggregate, objective_spec, select_normalized
 
@@ -67,10 +66,8 @@ class NormalizedTests(unittest.TestCase):
                 return identity(parse_arguments(["grab","--objective",mode,"--coefficient",".5"]),rows,model,config)
             src, dst = base/"old",base/"new"
             old, new = cal("mean_max"),cal(NORMALIZED)
-            old["mixed_lock_sha256"] = sha(HERE/"reference/legacy-coeff-lock.json")
             runner.save_identity(src,old)
             records = src/"records"
-            shutil.copyfile(HERE/"reference/legacy-coeff-lock.json",records/"mixed-lock.json")
             layers = {}
             for i in range(28):
                 def entry(rel):

@@ -1,18 +1,18 @@
-"""Frozen mixed inputs and provenance for the domain-style v2 command line."""
+"""Inputs, output paths and stage validation for mixed-domain calibration."""
 from __future__ import annotations
 
-import ast
-import hashlib
+from collections import Counter
 import json
 from pathlib import Path
 import sys
+from mixed_objective import COUNTS
 from weighted_objective import NORMALIZED, WEIGHTED, objective_spec
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RUNTIME = ROOT / "runtime/wina"
-CORPUS = ROOT / "data/calibration_sets/mixed-v1-preview"
-RUNS = ROOT / "runs/mixed-calibration-v2"
+CORPUS = ROOT / "data/calibration_sets/mixed"
+RUNS = ROOT / "runs/mixed"
 for directory in ("domain_calibration", "calibration_audit", ""):
     sys.path.insert(0, str(ROOT / "reproduction" / directory))
 from support import (base_identity, ensure_idle_gpu, experiment_lock, host_limits, load,
@@ -20,57 +20,29 @@ from support import (base_identity, ensure_idle_gpu, experiment_lock, host_limit
                      verify_hf_tokenization, write)
 
 
-def verify_calculation():
-    proof = load(HERE / "calculation-compatibility.json")
-    require(sha(HERE / "mixed_objective.py") == proof["objective_sha256"], "Mixed objective changed")
-    old_objective = (HERE / "reference/v1/reproduction/mixed_calibration/mixed_objective.py").read_bytes()
-    require(hashlib.sha256(old_objective).hexdigest() == proof["legacy_objective_sha256"], "Original objective reference changed")
-    # Removing only the newly added worst branch must recover the original AST.
-    objective_tree = ast.parse((HERE / "mixed_objective.py").read_text(encoding="utf-8"))
-    aggregate_node = next(node for node in objective_tree.body if isinstance(node, ast.FunctionDef) and node.name == "aggregate")
-    first = aggregate_node.body.pop(0)
-    require(isinstance(first, ast.If) and ast.dump(first.test) == ast.dump(ast.parse("objective == 'worst'", mode="eval").body), "Missing isolated worst branch")
-    require(ast.dump(objective_tree) == ast.dump(ast.parse(old_objective.decode("utf-8"))), "Existing mean/sum or candidate calculation changed")
-    source = (HERE / "mixed_allocate.py").read_text(encoding="utf-8")
-    node = next(node for node in ast.parse(source).body if isinstance(node, ast.FunctionDef) and node.name == "process_layer")
-    # Verify the historical calculation with only the new objective's isolated branches removed.
-    excluded = set()
-    for branch in ast.walk(node):
-        if isinstance(branch, ast.If) and ast.unparse(branch.test) == "is_normalized(objective)" and not branch.orelse:
-            excluded.update(range(branch.lineno, branch.end_lineno + 1))
-    lines = source.splitlines()
-    function = "\n".join(lines[i-1] for i in range(node.lineno, node.end_lineno+1) if i not in excluded) + "\n"
-    require(hashlib.sha256(function.encode()).hexdigest() == proof["process_layer_lf_sha256"], "Greedy calculation changed")
-    require(sha(HERE / "reference/legacy-v1-lock.json") == proof["legacy_lock_sha256"], "Legacy source reference changed")
-    return proof
-
-
-def verify_sources():
-    lock = load(HERE / "mixed-lock.json")
-    require(lock["protocol"] == "wina-mixed-calibration-v2", "Wrong implementation lock")
-    for mode, entries in lock["files"].items():
-        for relative, expected in entries.items():
-            path = (ROOT / relative).resolve()
-            require(path.is_relative_to(ROOT.resolve()) and path.is_file()
-                    and sha(path, normalized=mode == "text_lf") == expected, f"Source/input changed: {relative}")
-    verify_calculation()
-    return lock
-
-
 def inputs(domain="mixed", seed=42, budget=18000):
-    require((domain, seed, budget) == ("mixed", 42, 18000), "Only mixed / seed 42 / 18000 tokens are prepared")
-    from verify_mixed_preview import verify
-    report = verify(CORPUS, check_sources=False)
-    rows = [json.loads(line) for line in (CORPUS / "seed-42/b18000.jsonl").read_text(encoding="utf-8").splitlines()]
-    return rows, report
+    require((domain, seed, budget) == ("mixed", 42, 18000), "Expected the published mixed input: seed 42, 18000 tokens")
+    manifest = load(CORPUS / "manifest.json")
+    relative = "seed-42/b18000.jsonl"
+    path = CORPUS / relative
+    require(sha(path) == manifest["files"][relative]["sha256"], "Mixed calibration input changed")
+    require(sha(CORPUS / "policy.json") == manifest["policy_sha256"], "Mixed input policy changed")
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    counts = Counter(row["domain"] for row in rows)
+    require(counts == COUNTS, "Expected 14 general, 13 math and 13 code QA")
+    tokens = Counter()
+    for row in rows:
+        tokens[row["domain"]] += len(row["input_ids"])
+    require(all(tokens[d] == 6000 for d in COUNTS), "Expected 6000 input tokens per domain")
+    return rows, {"examples": len(rows), "total_tokens": sum(tokens.values()), "domain_tokens": dict(tokens)}
 
 
 def run_location(args):
-    default = RUNS / args.domain / args.objective / f"b{args.budget}" / f"seed-{args.seed}"
+    default = RUNS / args.objective
     if args.objective in WEIGHTED:
         default /= "c-" + str(objective_spec(args.objective, args.coefficient)["coefficient"])
     path = (args.run_dir or default).resolve()
-    require(path.is_relative_to(RUNS.resolve()) and path != RUNS.resolve(), "--run-dir must be a condition folder under runs/mixed-calibration-v2")
+    require(path.is_relative_to(RUNS.resolve()) and path != RUNS.resolve(), "--run-dir must be a condition folder under runs/mixed")
     require(not any(char in str(path) for char in (",", "=")), "Harness paths cannot contain ',' or '='")
     return path
 
@@ -80,10 +52,10 @@ def output_path(run):
 
 
 def identity(args, rows, model_path, config):
-    record = {"protocol": "wina-mixed-calibration-v2", "domain": args.domain, "objective": args.objective,
+    record = {"protocol": "mixed", "domain": args.domain, "objective": args.objective,
             "input_sha256": sha(CORPUS / "seed-42/b18000.jsonl"),
             "manifest_sha256": sha(CORPUS / "manifest.json"), "policy_sha256": sha(CORPUS / "policy.json"),
-            "mixed_lock_sha256": sha(HERE / "mixed-lock.json"), "baseline_identity": base_identity(),
+            "baseline_identity": base_identity(),
             "model_revision": model_path.name, "model_config_sha256": sha(model_path / "config.json"),
             "num_layers": config["num_hidden_layers"], "hidden_size": config["hidden_size"],
             "sample_ids": [row["sample_id"] for row in rows], "domains": [row["domain"] for row in rows],
@@ -121,6 +93,8 @@ def verify_stage(run, stage, expected):
     status = load(records / f"{stage}.json")
     audit_path = records / f"{stage}-audit.json"
     require(status.get("status") == "passed" and sha(audit_path) == status["audit_sha256"], f"{stage} incomplete or audit changed")
+    require(status["calibration_identity_sha256"] == sha(records / "calibration.json"),
+            f"{stage} was produced with a different calibration")
     audit = load(audit_path)
     require(audit["status"] == "passed" and set(audit["layers"]) == {str(i) for i in range(28)}, "Incomplete 28-layer audit")
     for item in audit["layers"].values():
